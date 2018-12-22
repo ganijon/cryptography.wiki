@@ -14,13 +14,13 @@
 - protects confidentiality of information
 
 ### Symmetric cipher (Secret Key Cryptography)
-  - substanially faster than asymmetric cipher
+  - substantially faster than asymmetric cipher
   - advantage of hardware acceleration
   - there are 2 groups:
     - Stream cipher: processes input 1 byte at a time
     - Block cipher:  processes input in fixed-length blocks
 
-### Asymmetric ciper (Public Key Cryptogrpahy)
+### Asymmetric cipher (Public Key Cryptography)
   - solves key distribution problem
   - Example: HTTPS 
 
