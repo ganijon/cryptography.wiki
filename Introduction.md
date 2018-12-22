@@ -1,5 +1,3 @@
-# Introduction to Cryptography 
-
 - [Benefits](#Benefits)
 - [Costs](#Costs)
 - [Risks](#Risks)
