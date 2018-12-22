@@ -1,5 +1,7 @@
-Table of contents
+# Cryptography
 
-[Introdiction to Cryptography](./introduction)
+### Table of contents
 
-[Fundamentals of Cryptography](./fundamentals)
+[1. Introdiction to Cryptography](./introduction)
+
+[2. Fundamentals of Cryptography](./fundamentals)
