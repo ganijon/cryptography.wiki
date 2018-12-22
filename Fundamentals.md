@@ -1,4 +1,3 @@
-# Fundamentals of cryptography
 - [Encoding & Decoding](#Encoding--Decoding)
 - [Encryption & Decryption](#Encryption--Decryption)
 - [Hashing](#Hashing)
