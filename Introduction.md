@@ -161,13 +161,13 @@
   - out-of-band distibution of public key fingerprints
   - digital certificates
 
-### Public Key Fingerprint
+#### Public Key Fingerprint
 - short sequence of chars used to authenticate a public key
 - hash of public key + identity information
 - created by key owner
 - distributed out-of-band (e.g. IM, phone call, mem-stick)
 
-### Digital Certificate 
+#### Digital Certificate 
 - proves ownership of public-private key-pair
 - verifies authenticity of public key
 - created by trusted 3rd party based on info provided by key owner

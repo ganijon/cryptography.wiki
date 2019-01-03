@@ -14,18 +14,58 @@
 - protects confidentiality of information
 
 ### Symmetric cipher (Secret Key Cryptography)
-  - substantially faster than asymmetric cipher
-  - advantage of hardware acceleration
+  - advantages:
+    - substantially faster than asymmetric cipher
+    - hardware acceleration support
+    - substantially shorter key length
+  - drawbacks
+    -  key destributions problem
+    
   - there are 2 groups:
     - Stream cipher: processes input 1 byte at a time
     - Block cipher:  processes input in fixed-length blocks
 
 ### Asymmetric cipher (Public Key Cryptography)
-  - solves key distribution problem
-  - Example: HTTPS 
+  - advantages:
+    - solves key distribution problem
+    - ability to publish the key and still have secure encryption
+  - common usage examples:
+    - HTTPS: to establish encrypted connection through which secret key exchanged
+    - HTTPS connections use Transport Layer Security (TLS) with both assymmetric & symmetric ciphers
+        - TLS creates an encrypted connection using asymmetric ciphers and keys
+        - TLS uses this connection to exchange a symmetric key between client & server 
+        - TLS establishes new encrypted connection based on faster symmetric ciphers
+        - Remainder of this TLS session uses the symmetric cipher-based connections
+        - Subsequent encrypted connections will continue to use symmetric ciphers
+
+### Relationship between Keys and Ciphers
+(a) ------------------------------------------------------
+
+             Key1                  ---> CipherText1
+PlainText  ------->  CipherEncrypt 
+             Key2                  ---> CipherText2
+
+(b) ------------------------------------------------------
+
+             Key1                  
+CipherText1 ------>  CipherDecrypt ---> PlainText
+                            
+(c) ------------------------------------------------------
+
+             Key2                  
+CipherText1 ------>  CipherDecrypt ---> Garbage/Error
+
+(d) ------------------------------------------------------
+
+             Key1                  
+PlainText1  ------>  CipherEncrypt ---> CipherText1
+             Key1                                     > same (insecure)
+PlainText1  ------>  CipherEncrypt ---> CipherText1
+
+(e) ------------------------------------------------------
+
 
 ## Hashing
 - verifies integrity of information
 
 ## Correct usage
-
