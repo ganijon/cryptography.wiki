@@ -39,30 +39,30 @@
         - Subsequent encrypted connections will continue to use symmetric ciphers
 
 ### Relationship between Keys and Ciphers
-(a) ------------------------------------------------------
+ ------------------------------------------------------
 
              Key1                  ---> CipherText1
 PlainText  ------->  CipherEncrypt 
              Key2                  ---> CipherText2
 
-(b) ------------------------------------------------------
+ ------------------------------------------------------
 
              Key1                  
 CipherText1 ------>  CipherDecrypt ---> PlainText
                             
-(c) ------------------------------------------------------
+ ------------------------------------------------------
 
              Key2                  
 CipherText1 ------>  CipherDecrypt ---> Garbage/Error
 
-(d) ------------------------------------------------------
+ ------------------------------------------------------
 
              Key1                  
 PlainText1  ------>  CipherEncrypt ---> CipherText1
              Key1                                     > same (insecure)
 PlainText1  ------>  CipherEncrypt ---> CipherText1
 
-(e) ------------------------------------------------------
+ ------------------------------------------------------
 
 
 ## Hashing
