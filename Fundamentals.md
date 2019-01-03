@@ -39,34 +39,83 @@
         - Subsequent encrypted connections will continue to use symmetric ciphers
 
 ### Relationship between Keys and Ciphers
-------------------------------------------------------
-```
-             Key1                  ---> CipherText1
-PlainText  ------->  CipherEncrypt 
-             Key2                  ---> CipherText2
-```
-------------------------------------------------------
-```
-             Key1                  
-CipherText1 ------>  CipherDecrypt ---> PlainText
-                            
-```
-------------------------------------------------------
-```
-             Key2                  
-CipherText1 ------>  CipherDecrypt ---> Garbage/Error
 
-```
-------------------------------------------------------
-```
-             Key1                  
-PlainText1  ------>  CipherEncrypt ---> CipherText1
-             Key1                                     > same (insecure)
-PlainText1  ------>  CipherEncrypt ---> CipherText1
+#### Encryption
+- using the same cipher algorithm and the same plain-text, but 2 different keys, even single bit variation, generate 2 different cipher-texts with big changes
+- without having both of those keys and running the same algorithm twice, it would be impossible to predict those changes
 
-```
-------------------------------------------------------
+    ```
+                Key1                 -----> CipherText1
+    PlainText  ------->  [Encrypt] <
+                Key2                 -----> CipherText2
+    ```
 
+#### Decryption
+-  decrypting the cipher-text with proper key and appropriate cipher results in original plain-text
+
+    ```
+                  Key1                  
+    CipherText1  ------>  [Decrypt] -----> PlainText
+
+    ```                            
+- decrypting the cipher-text with wrong key, results in cipher failure or an garbage text
+    
+    ```
+                 Key2                  
+    CipherText1 ------>  [Decrypt] -----> Error/Garbage
+
+    ```
+#### Randomness
+- encrypting the same plain-text using the same cipher and the same key results in the same cipher-text. 
+- this is the problem that makes it easier for an atacker to compromise communications
+
+    ```
+                 Key1                  
+    PlainText1  ------>  [Encrypt] -----> CipherText1
+                 Key1                                   > not unique | insecure
+    PlainText1  ------>  [Encrypt] -----> CipherText1
+
+    ```
+- to make every cipher-text to be unique, we add some randomness to the text before encryption
+- one of the approaches is prepending unencrypted <i>initialization vector</i> to the plain-text
+
+    ```
+                        Key1                  
+    IV1 + PlainText1  ------->  [Encrypt] -----> CipherText1
+                        Key1                                   > unique | secure
+    IV2 + PlainText1  ------->  [Encrypt] -----> CipherText2
+
+    ```
+- unencypted initialization vector can be used to decrypt the message to get the original plain-text
+
+    ```
+                   Key1                  
+    CipherText1  ------->  [Decrypt] -----> IV1 + PlainText
+                   Key1                                     
+    CipherText2  ------->  [Decrypt] -----> IV2 + PlainText
+
+    ```
+
+### Relationship between Key Length and Ciphers
+- ciphers can operate with different length keys
+- changing the key length = changing keys
+- finding the best key length is complex
+- for a given cipher, using longer key:
+  - usually, but not always, results in stronger encryption
+  - decreases performance
+  - performance impact may not worth the increase in security
+
+### Cryptographic Performance Factors
+  - Symmetric vs. Asymmetric ciphers
+    > symmetric ciphers are much faster & require shorter key length for the same encryption strength
+  - Cipher algorithm
+    > different ciphers have different performance characteristics
+  - Key length
+    > the shorter the key, the faster the cipher
+  - Parallel processing
+    > ciphers designed for parallel processing are faster
+  - Hardware acceleration
+    > many CPUs have built-in instructions to accelerate AES encryption
 
 ## Hashing
 - verifies integrity of information
