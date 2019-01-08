@@ -1,7 +1,7 @@
 - [Encoding & Decoding](#Encoding--Decoding)
 - [Encryption & Decryption](#Encryption--Decryption)
 - [Hashing](#Hashing)
-- [Correct usage](#Correct-usage)
+- [Message integrity functions](#Message-integrity-functions)
 
 ## Encoding & Decoding
 - makes it easier to store, transmit, read binary data
@@ -10,8 +10,10 @@
 - easily reversible process
 - Examples: ASCII->Binary, Binary->Hex, Binary->Base64
 
+------------------------------
 ## Encryption & Decryption
 - protects confidentiality of information
+- reversible with encryption key
 
 ### Symmetric cipher (Secret Key Cryptography)
   - advantages:
@@ -20,10 +22,13 @@
     - substantially shorter key length
   - drawbacks
     -  key destributions problem
-    
-  - there are 2 groups:
-    - Stream cipher: processes input 1 byte at a time
-    - Block cipher:  processes input in fixed-length blocks
+#### Stream cipher
+  - processes input 1 bit/byte at a time
+  - combines the plaintext bit-by-bit/char-by-char to the stream of key
+  - output based on the hidden internal state that changes as cipher operates
+#### Block cipher
+  - processes input in fixed-length blocks
+  - can operate in a stream-cipher mode
 
 ### Asymmetric cipher (Public Key Cryptography)
   - advantages:
@@ -117,7 +122,46 @@
   - Hardware acceleration
     > many CPUs have built-in instructions to accelerate AES encryption
 
+------------------------------
 ## Hashing
-- verifies integrity of information
+- not reversible process
 
-## Correct usage
+### Cryptographic Hash Function
+- takes variable length input and produced unique fixed-length output called hash value
+- mathematically impossible to recover the original input value knowing only the output value
+
+| Input | Algorithm | Hash value, fixed-length 160 bits                 |
+| ------| --------- | ------------------------------------------------- |
+| Bat   | SHA-1     | 0xACDF41B2A87ACDF41b2A87ACDF41b2A87TR56U78        |
+| Cat   | SHA-1     | 0xCEBE54C7626CEBE54C7626CEBE54C7626CEBE54C7626    |
+
+- given hashing algorithm produces the same length hash value regardless of the size of the input
+
+| Algorithm | Hash length |
+| --------- | ----------- |
+| SHA-1     | 160 bits    |
+| SHA-224   | 224 bits    |
+| SHA-256   | 256 bits    |
+| SHA-384   | 384 bits    |
+| SHA-512   | 512 bits    |
+
+- same input with the same hash algorithm producesthe same hash value
+```
+    Input1 --->                 
+                 [Hash algorithm 1]  ---> Hash1
+    Input1 --->
+```
+
+- same input with different hash algorithms produce different hash values
+```
+    Input1 --->  [Hash algorithm 1]  ---> Hash1
+                     same lengh          
+    Input1 --->  [Hash algorithm 2]  ---> Hash2
+```
+#### Hashing Performance Factors
+ - Hashing algorithm
+ - Length of input
+ - Hardware acceleration
+
+------------------------------
+## Message integrity functions
