@@ -222,38 +222,33 @@ One of the MAC schemes called HMAC (Hash-based Message Authentication Code).
 
 ### Creating HMAC
 ```
-1.  [secret key] --> [hash key 1, hash key 2]
+1.  [secret key] ----> [hash key 1], [hash key 2]
 
-2.  [hash key 1] + [message] ----> [result 2]
+2.  [hash key 1] + [message] --------> [result 2]
 
-3.  [result 2] ------hashing-----> [result 3]
+3.  [result 2] ---------hash---------> [result 3]
 
-4.  [hash key 2] + [result 3] ---> [result 4]
+4.  [hash key 2] + [result 3] -------> [result 4]
 
-5.  [result 4] -----hashing------> [ HMAC ]
+5.  [result 4] ---------hash----------> [ HMAC ]
 
 ```
 ### Creating Digital Signature
+Alice signs the message and sends to Bob
 ```
-ALICE:
-
-1.  create [private key] and [public key] pair
-
-2.  share [public key] with the world
-
-3.  [original message] ---------------hash-------------> [message hash]
+1.  [original message] ---------------hash-------------> [message hash]
 
                           [Alice's private key]
-4.  [message hash] --------------encrypt-------------> [encrypted hash]
+2.  [message hash] --------------encrypt-------------> [encrypted hash]
 
                             [Base64]
-5.  [encrypted hash] -------encoding---------> [encoded encrypted hash]
+3.  [encrypted hash] -------encoding---------> [encoded encrypted hash]
 
 
-6.  [original message]  +  [encoded encrypted hash] ---> [MESSAGE HASH]
-
-
-BOB:
+4.  [original message]  +  [encoded encrypted hash] ---> [MESSAGE HASH]
+```
+Bob receives the **message hash** from Alice and verifies it.
+```
 1.  [MESSAGE HASH]  ----> [original message] + [encoded encrypted hash] 
 
 
@@ -266,42 +261,7 @@ BOB:
 4.  [encrypted hash] -------------decrypt------------> [decrypted hash] 
 
 
-5.  [message hash] ---------compare equality---------  [decrypted hash]
+5.  [message hash] <---------compare equality--------->  [decrypted hash]
 
 ```
 ### Creating Encrypted and Signed Message
-```
-ALICE:
-
-1.  create [private key] and [public key] pair
-
-2.  share [public key] with the world
-
-3.  [original message] ---------------hash-------------> [message hash]
-
-                          [Alice's private key]
-4.  [message hash] --------------encrypt-------------> [encrypted hash]
-
-                            [Base64]
-5.  [encrypted hash] -------encoding---------> [encoded encrypted hash]
-
-
-6.  [original message]  +  [encoded encrypted hash] ---> [MESSAGE HASH]
-
-
-BOB:
-1.  [MESSAGE HASH]  ----> [original message] + [encoded encrypted hash] 
-
-
-2.  [original message] ----------------hash------------> [message hash]
-
-                                      [Base64]
-3.  [encoded encrypted hash] ----------decode--------> [encrypted hash] 
-
-                           [alice's public key]
-4.  [encrypted hash] -------------decrypt------------> [decrypted hash] 
-
-
-5.  [message hash] ---------compare equality---------  [decrypted hash]
-
-```
