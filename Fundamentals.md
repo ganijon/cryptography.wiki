@@ -326,8 +326,54 @@ In this case, Bob has assurance that only he can read the contents of the messag
 
 ### Other applications of Digital Signature
 In addition to protecting messages from tampering, digital signatures are widely uses in:
-- Signing contracts, legal documents - as an digital equivalent of hand-written signature
+- Signing contracts, legal documents - as an electronic equivalent of hand-written signature
 - Protecting software - as software launchers validate software before allowing execution.
 - Secure booting - as OS validates firmware during boot process.
 
 ## Digital Certificates
+To sign her messages electronically, Alice shares her public key to the world; or, when she retrieves Bob's public key to encrypt her message addressed only to Bob:
+ - how can she publish her public key in a format that others can understand?
+ - how can Alice be sure that Bob's public key she retrieved is legitimate, and that it actually belongs to Bob?
+
+The answer to these questions lie within Digital Certificates and Trent.
+
+### Digital Certificate
+> an electronic document used to prove the ownership of a public key.
+
+Ideally, a trusted 3rd party issues the digital certificate. 
+
+Information included in a digital certificate:
+- owner's public key
+- owner's verified identity
+- expiration date
+- the issuer's identity
+- the issuer's digital signature(s)
+ 
+ The issuer's digital signature(s) validates the integrity of the certificate and the authenticy of the issuer. 
+
+### Trent 
+> a fictious name, used in standard cryptographic model, of a trusted 3rd party who creates a digital certificate.
+
+Alice and Bob must trust that Trent has used reasonable means to verify that owner of the public key is indeed who they claim to be.    
+
+### Registrar
+> a company that verifies identities and signs digital certificates. 
+
+For public-facing digital certificates, a trusted 3rd party called a **Registrar**. Registrars are companies like Verisign, Thawte, Comodo, DigiCert, Entrust and others.
+
+### Registration Authority
+> internal trusted body within an organization that verifies identities and signs digital certificates. 
+
+For company-wide digital certificates, a trust 3rd party called a **Registration Authority**. For brevity, the term registrar can be used interchangeably.
+
+### Certificate Signing Request
+> an electronic document that is sent to the registrar and used to create a digital certificate
+
+The steps to create a CSR:
+1. Create a pair private key and public key. 
+2. Use registrar's CSR utlity to fill in the details
+  - public key's location
+  - organization's name, address, ISO country code
+  - server's FQDN (fully qualified domain name)    
+  - certificate administrator's email group
+3. Submit the CSR with payment and proof that you are authorized to create the certificate
