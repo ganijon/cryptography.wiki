@@ -374,6 +374,22 @@ The steps to create a CSR:
 2. Use registrar's CSR utlity to fill in the details
   - public key's location
   - organization's name, address, ISO country code
-  - server's FQDN (fully qualified domain name)    
-  - certificate administrator's email group
-3. Submit the CSR with payment and proof that you are authorized to create the certificate
+  - server's fully qualified domain name (FQDN)   
+  - certificate administrator's email alias or mailing-list
+3. Submit the CSR with payment and proof that you are authorized to create the certificates
+
+### Types of Digital Certificates
+
+| Certificate type          |  Description                                       |
+|--------------------------   |----------------------------------------------------|
+| Single Server               | tied to a single fully qualified domain name FQDN  |
+| Unified Communications (UC) | tied to multiple FQDNs within single domain ...    |
+| Subject Alternative (SAN)   | ... such as www.example.com, secure.example.com, etc.  |
+| Wildcard                    | tied to a base FQDN, such as *.example.com         |
+| Extended Validation  (EV)   | registrar extensively validated the owner          |
+| Personal    | assert's owner's id for email signing and encrypting |
+| Software-Signing   | used to digitally sign the software                |
+| Hardware Identity  |  contains make, model, serial #, manufacturer etc. |
+| Certificate Signing  | allows holder to issue and sign certificates within a scope |
+| Root  | allows holder to sign certificates of any scope.  |
+| Self-Signed  | signed by its creator, doesn't have recognized root certificates as it signer |
