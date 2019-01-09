@@ -1,7 +1,10 @@
 - [Encoding & Decoding](#Encoding--Decoding)
 - [Encryption & Decryption](#Encryption--Decryption)
 - [Hashing](#Hashing)
-- [Message integrity functions](#Message-integrity-functions)
+- [Message integrity functions](#message-integrity-functions)
+  - [Message Authentication Code](#message-authentication-code)
+  - [Digital Certificate](#digital-signature)
+- [Digital Certificates](#digital-certificates)
 
 ## Encoding & Decoding
 - makes it easier to store, transmit, read binary data
@@ -191,7 +194,7 @@ There are 2 types of message integrity functions:
 | Digital Singature           | Asymmetric |     Yes      |    Yes    |       Yes       |
 
 
-### Message Authentication Code (MAC)
+### Message Authentication Code
 To generate MAC Alice uses the secret key for verification of her message sent to Bob. Bob must have an access to the same secret key used to generate the MAC to verify the message hasn't been tampered. Because, Alice and Bob share the secret key, either of them could have generated the MAC.
 ```
                     sends [Message, MAC]
@@ -224,17 +227,17 @@ One of the MAC schemes called HMAC (Hash-based Message Authentication Code).
 ```
 1.  [secret key] ----> [hash key 1], [hash key 2]
 
-2.  [hash key 1] + [message] --------> [result 2]
+2.  [hash key 1] + [message] ---append----> [result 2]
 
-3.  [result 2] ---------hash---------> [result 3]
+3.  [result 2]  ----------hash------------> [result 3]
 
-4.  [hash key 2] + [result 3] -------> [result 4]
+4.  [hash key 2] + [result 3] ---append---> [result 4]
 
-5.  [result 4] ---------hash----------> [ HMAC ]
+5.  [result 4] ------------hash-----------> [ HMAC ]
 
 ```
 ### Creating Digital Signature
-Alice signs the message and sends to Bob
+Alice signs the message and sends to Bob. But, before that, she has to create her own pair of **[public key]** & **[private key]**, then share only her [public key] with the world.
 ```
 1.  [original message] ---------------hash-------------> [message hash]
 
@@ -265,33 +268,66 @@ Bob receives the **[message hash]** from Alice and verifies it.
 
 ```
 ### Creating Encrypted and Signed Message
-Alice encrypts & signs the message for sending to Bob
+If Alice wants to keep contents of her message private (confidentiality), she has to encrypt and sign the message before sending to Bob. For this, she has to retrieve Bob's Public key, too. Alice's digital singature software processes the message as follows:
 ```
-1.  [original message] ---------------hash-------------> [message hash]
+                                                           one-time
+1.  [pseudo-random number generator]  -----------------> [session key]
+
+                           [Bob's public key]
+2.  [session key] -----------encrypt---------> [encrypted session key]
+
+
+3.  [original message] --------------hash-------------> [message hash]
 
                           [Alice's private key]
-2.  [message hash] --------------encrypt-------------> [encrypted hash]
-
-                            [Base64]
-3.  [encrypted hash] -------encoding---------> [encoded encrypted hash]
+4.  [message hash] -------------encrypt-------------> [encrypted hash]
 
 
-4.  [original message]  +  [encoded encrypted hash] ---> [MESSAGE HASH]
+5.  [original message]  +  [encrypted hash] --------> [Message + Hash]
+
+                          [session key]
+6.  [Message + Hash] --------encrypt------> [encrypted Message + Hash]
+
+
+7.  [encrypted session key] + [encrypted Message + Hash] ---> [encrypted K + M + H]
+
+                                   [Base64]
+8.  [encrypted K + M + H] ---------encoding---------> [encoded encrypted K + M + H]
 ```
-Bob receives the **[message hash]** from Alice and verifies it.
+
+When Bob receives his digital signature sofware processes the message as follows:
 ```
-1.  [MESSAGE HASH]  ----> [original message] + [encoded encrypted hash] 
+                                            [Base64]
+1.  [encoded encrypted K + M + H]  ----------decode-------> [encrypted K + M + H] 
 
 
-2.  [original message] ----------------hash------------> [message hash]
+2.  [encrypted K + M + H] ---split---> [encrypted session key] + [encrypted Message + Hash] 
 
-                                      [Base64]
-3.  [encoded encrypted hash] ----------decode--------> [encrypted hash] 
+                                        [Bob's private key]
+3.  [encrypted session key]  -----------------decrypt-------------> [session key]
 
-                           [alice's public key]
-4.  [encrypted hash] -------------decrypt------------> [decrypted hash] 
+                                      [session key]
+4.  [encrypted Message + Hash] ----------decrypt---------------> [Message + Hash] 
 
 
-5.  [message hash] <---------compare equality--------->  [decrypted hash]
+5.  [Message + Hash] -------split-------> [original message]  +  [encrypted hash]
+
+                                  [Alice's public key]
+6.  [encrypted hash] -------------------decrypt----------------> [decrypted hash] 
+
+
+7.  [original message] ---------------------hash-----------------> [message hash]
+
+
+8.  [message hash]  <--------------------compare------------->   [decrypted hash]
 
 ```
+In this case, Bob has assurance that only he can read the contents of the message he received from Alice (confidentiality), because message was encrypted using his private key. Bob, also has an assurence that message originated only from Alice (authenticity), and hasn't been tampered (integrity). 
+
+### Other applications of Digital Signature
+In addition to protecting messages from tampering, digital signatures are widely uses in:
+- Signing contracts, legal documents - as an digital equivalent of hand-written signature
+- Protecting software - as software launchers validate software before allowing execution.
+- Secure booting - as OS validates firmware during boot process.
+
+## Digital Certificates
