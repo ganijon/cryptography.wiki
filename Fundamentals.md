@@ -208,3 +208,100 @@ If Alice uses her own **private key** to generate the **digital signature**, Bob
  using [Alice's Private Key]                using [Alice's Public Key]      
 ```
 Digital signatures are more widely deployed than MACs, because of the simplicity of key distribution and advanced features such as non-repudiation.
+
+### HMAC
+One of the MAC schemes called HMAC (Hash-based Message Authentication Code). 
+- The standard approach of bulding HMAC is defined in RFC 2104.
+- HMAC uses any iterative cryptographic hash function with shared secret key to produce MAC
+- Cryptographic strength of HMAC depends on the underlying iterative hash function
+- Every iterative hash algorithm processes messages in blocks
+  - block is a fixed-length portion of string
+  - block size varies for different hash algorithms
+  - symmetric key length >= block-size
+- Don't create HMAC, use verified HMAC
+
+### Creating HMAC
+```
+1.  [secret key] --> [hash key 1, hash key 2]
+
+2.  [hash key 1] + [message] ----> [result 2]
+
+3.  [result 2] ------hashing-----> [result 3]
+
+4.  [hash key 2] + [result 3] ---> [result 4]
+
+5.  [result 4] -----hashing------> [ HMAC ]
+
+```
+### Creating Digital Signature
+```
+ALICE:
+
+1.  create [private key] and [public key] pair
+
+2.  share [public key] with the world
+
+3.  [original message] ---------------hash-------------> [message hash]
+
+                          [Alice's private key]
+4.  [message hash] --------------encrypt-------------> [encrypted hash]
+
+                            [Base64]
+5.  [encrypted hash] -------encoding---------> [encoded encrypted hash]
+
+
+6.  [original message]  +  [encoded encrypted hash] ---> [MESSAGE HASH]
+
+
+BOB:
+1.  [MESSAGE HASH]  ----> [original message] + [encoded encrypted hash] 
+
+
+2.  [original message] ----------------hash------------> [message hash]
+
+                                      [Base64]
+3.  [encoded encrypted hash] ----------decode--------> [encrypted hash] 
+
+                           [alice's public key]
+4.  [encrypted hash] -------------decrypt------------> [decrypted hash] 
+
+
+5.  [message hash] ---------compare equality---------  [decrypted hash]
+
+```
+### Creating Encrypted and Signed Message
+```
+ALICE:
+
+1.  create [private key] and [public key] pair
+
+2.  share [public key] with the world
+
+3.  [original message] ---------------hash-------------> [message hash]
+
+                          [Alice's private key]
+4.  [message hash] --------------encrypt-------------> [encrypted hash]
+
+                            [Base64]
+5.  [encrypted hash] -------encoding---------> [encoded encrypted hash]
+
+
+6.  [original message]  +  [encoded encrypted hash] ---> [MESSAGE HASH]
+
+
+BOB:
+1.  [MESSAGE HASH]  ----> [original message] + [encoded encrypted hash] 
+
+
+2.  [original message] ----------------hash------------> [message hash]
+
+                                      [Base64]
+3.  [encoded encrypted hash] ----------decode--------> [encrypted hash] 
+
+                           [alice's public key]
+4.  [encrypted hash] -------------decrypt------------> [decrypted hash] 
+
+
+5.  [message hash] ---------compare equality---------  [decrypted hash]
+
+```
