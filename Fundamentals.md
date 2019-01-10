@@ -191,7 +191,7 @@ There are 2 types of message integrity functions:
 |-----------------------------|------------|--------------|-----------|-----------------|
 | Cryptographic Hash Function | None       |              |    Yes    |                 |
 | Message Authentication Code | Symmetric  |     Yes      |    Yes    |                 |   
-| Digital Singature           | Asymmetric |     Yes      |    Yes    |       Yes       |
+| Digital Signature           | Asymmetric |     Yes      |    Yes    |       Yes       |
 
 
 ### Message Authentication Code
@@ -331,11 +331,11 @@ In addition to protecting messages from tampering, digital signatures are widely
 - Secure booting - as OS validates firmware during boot process.
 
 ## Digital Certificates
-To sign her messages electronically, Alice shares her public key to the world; or, when she retrieves Bob's public key to encrypt her message addressed only to Bob:
+To sign her messages electronically, Alice shares her public key to the world; or, when she retrieves Bob's public key to encrypt her message addressed only to Bob.
  - how can she publish her public key in a format that others can understand?
  - how can Alice be sure that Bob's public key she retrieved is legitimate, and that it actually belongs to Bob?
 
-The answer to these questions lie within Digital Certificates and Trent.
+The answer to these questions is Digital Certificates and Trent.
 
 ### Digital Certificate
 > an electronic document used to prove the ownership of a public key.
@@ -378,18 +378,85 @@ The steps to create a CSR:
   - certificate administrator's email alias or mailing-list
 3. Submit the CSR with payment and proof that you are authorized to create the certificates
 
-### Types of Digital Certificates
+### Common Types of Digital Certificates
 
-| Certificate type          |  Description                                       |
-|--------------------------   |----------------------------------------------------|
-| Single Server               | tied to a single fully qualified domain name FQDN  |
-| Unified Communications (UC) | tied to multiple FQDNs within single domain ...    |
-| Subject Alternative (SAN)   | ... such as www.example.com, secure.example.com, etc.  |
-| Wildcard                    | tied to a base FQDN, such as *.example.com         |
-| Extended Validation  (EV)   | registrar extensively validated the owner          |
-| Personal    | assert's owner's id for email signing and encrypting |
-| Software-Signing   | used to digitally sign the software                |
-| Hardware Identity  |  contains make, model, serial #, manufacturer etc. |
-| Certificate Signing  | allows holder to issue and sign certificates within a scope |
-| Root  | allows holder to sign certificates of any scope.  |
-| Self-Signed  | signed by its creator, doesn't have recognized root certificates as it signer |
+| Certificate type                  |  Description                                       |
+|-----------------------------------|----------------------------------------------------|
+| Single Server (SSL Certificate)   | tied to a single, fully qualified domain name (FQDN), such as www.example.com |
+| Unified Communications (UC)/ Subject Alternative Name (SAN) | tied to multiple FQDNs within single domain, such as www2.example.com, secure.example.com; registrar limits it to 20-30 names  |
+| Wildcard                    | tied to a base FQDN, such as *.sample.com         |
+| Extended Validation  (EV)   | variation of Single Server, UC, Wildcard; indicates that registrar extensively validated the owner  |
+| Personal                    | asserts owner's identity for example for email signing and encrypting, smart cards such as employee badges, national identity cards, credit cards.  |
+| Software-Signing            | used to digitally sign the software; issued by software vendors, such as Microsoft, Apple, etc.                |
+| Hardware Identity           | contains make, model, serial #, manufacturer, device-specific info, such as media access control (MAC) address  |
+| Certificate-Signing         | allows holder to issue and sign certificates within a scope |
+| Root                        | allows holder to sign certificates of any scope; anyone create root certificate, but OS and browser vendors rigorously control which certificates they install and accept in their systems;   |
+| Self-Signed  | signed by its creator, doesn't have recognized root certificates as its signer; used by small organizations to avoid complexity of in-house facility to issue unimportant certificates, such as those used in testing or internal host identification |
+
+### Certificate Chain of Trust
+
+The most important type of digital certificate is the **root certificate**. Because the registrar is the trusted 3rd party, the certificates it issues must be trusted. The digital certificate issued by the trusted registrar known as the **root certificate**. 
+
+Every valid certificate has a **chain of trust** that starts from the root certificate. OS, browsers and other applications have a list of root certificates that trustes as valid.
+
+Some registrars use their root certificate to sign all certificates they issue. Others use an intermediate certificate to sign the certificates that they issue.
+
+When validating of an issued certificate, each certificate in the chain is checked, all the way back to the root. If any certificate in the chain fails validation, the entire chain is invalid.
+
+```
+    [Registrar's Root Certificate]
+                |
+            [Intermediate Certificate]
+              (registrar's signature)
+                            |
+                        [ End-issued Certificate ]
+                        (intermediate's signature)
+                   
+
+```
+To validate the certificate:
+1. extract the signature from the end-issued certificate and validate it using the intermediate's public key.
+2. extract the signature from the intermediate certificate and validate it using the registrar's root certificate public key.
+3. validate that the root certificate is in the OS's key chain and that is marked as trusted.
+
+### Certificate Authority
+Public Key Infrastructure (PKI) supports issuance, maintenance, and revocation of digital certificates. PKI has many components, including people, processes, and technology.
+
+Components of PKI include the following:
+
+#### Certificate Authority (CA)
+- Creates digital certifiactes
+- Maintains database of issued certificates
+- Maintains certificate status: Good or Revoked
+
+#### Registration Authority (RA)
+- Validates the identity of the certificate request
+- Requests certificates from the CA and distributes them to the requester
+- Process revocation requests
+- Informs the CA of validated requests
+
+A registrar is a public Registration Authority that also acts as a Certificate Authority. 
+When organization operates its own internal PKI, the distinction between RA and CA is more obvious, than it is in the case of a public registrar.
+
+### Certificate Revocation
+Certificate revocation is the process of informing the world that certificate is no longer valid.
+A certificate is revoked if
+- it has expired
+- it was issued to a fraudulent requester
+- its private key has been compromised
+The CA tracks the certificate's status. The RA determines whether to revoke a certificate, and asks CA to its status. 
+There are two common methods for distributing a certificate's status:
+- Certificate revocation list (CRL) - a downloadable list maintained by each registrar; no longer practical
+- Online Certificate Status Protocol (OCSP) - current method for real-time status queries; 
+
+OCSP recognizes 3 possible values: `Good`, `Revoked`, `Unknown`. Any certificate for which `Good` status cannot be obtained, considered bad and should not be accepted. OCSP has issies of latency, compromised privacy (registrar can track who visits which website). OCSP is the best available alternative and better that blindly accepting every non-expired certificate that has been validated by the chain of trust.
+
+### PKI Security Flaws
+- User failure, such as ignoring browser warning and accepting bad certificates
+- Software and configuration bugs, such as failure of browsers to property check the chain of trust or the status of certificates
+- Protocol atacks are common, such as Man-in-the-middle atacks on TLS sessions.
+- Compromise of root certificates. CA have been hacked to issues fraudulent certificates. 
+
+Proposed solution is a Public Certificate Notary that allows browsers to query them with the certificate. However, PKI and cryptography must be threat-model and treated with skepticism.
+
+
