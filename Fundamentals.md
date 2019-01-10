@@ -3,7 +3,7 @@
 - [Hashing](#Hashing)
 - [Message integrity functions](#message-integrity-functions)
 - [Digital Certificates](#digital-certificates)
-- [Cryptographics Services](#cryptographics-services)
+- [Cryptographic Services](#cryptographic-services)
 
 ## Encoding & Decoding
 - makes it easier to store, transmit, read binary data
@@ -458,7 +458,7 @@ OCSP recognizes 3 possible values: `Good`, `Revoked`, `Unknown`. Any certificate
 
 Proposed solution is a Public Certificate Notary that allows browsers to query them with the certificate. However, PKI and cryptography must be threat-model and treated with skepticism.
 
-## Cryptographics Services
+## Cryptographic Services
 
 ### Protected Communications
 Primary use of cryptography is to protect communcations. There are 3 types of protected channels:
@@ -476,6 +476,6 @@ NOTES: Tampering is an atack against integrity, authenticity, or availability.
 - Signing a message does not make the message fully tamper-resistant.
 - Signing helps ensure `integrity`.
 - Signing cannot fully ensure `authenticity`. It cannot protect against a replay atacks.
-- Signing cann ensure `availability`. It cannot ensure delivery or protect against denial of service atacks.
+- Signing cannot ensure `availability`. It cannot ensure delivery or protect against denial of service atacks.
 
 #### Authentic channels
