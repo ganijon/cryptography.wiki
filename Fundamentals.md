@@ -2,9 +2,8 @@
 - [Encryption & Decryption](#Encryption--Decryption)
 - [Hashing](#Hashing)
 - [Message integrity functions](#message-integrity-functions)
-  - [Message Authentication Code](#message-authentication-code)
-  - [Digital Certificate](#digital-signature)
 - [Digital Certificates](#digital-certificates)
+- [Cryptographics Services](#cryptographics-services)
 
 ## Encoding & Decoding
 - makes it easier to store, transmit, read binary data
@@ -49,58 +48,58 @@
 ### Relationship between Keys and Ciphers
 
 #### Encryption
-- using the same cipher algorithm and the same plain-text, but 2 different keys, even single bit variation, generate 2 different cipher-texts with big changes
+- using the same cipher algorithm and the same plaintext, but 2 different keys, even single bit variation, generate 2 different cipher-texts with big changes
 - without having both of those keys and running the same algorithm twice, it would be impossible to predict those changes
 
     ```
-                Key1                 -----> CipherText1
-    PlainText  ------->  [Encrypt] <
-                Key2                 -----> CipherText2
+                Key1                 -----> ciphertext1
+    plaintext  ------->  [Encrypt] <
+                Key2                 -----> ciphertext2
     ```
 
 #### Decryption
--  decrypting the cipher-text with proper key and appropriate cipher results in original plain-text
+-  decrypting the cipher-text with proper key and appropriate cipher results in original plaintext
 
     ```
                   Key1                  
-    CipherText1  ------>  [Decrypt] -----> PlainText
+    ciphertext1  ------>  [Decrypt] -----> plaintext
 
     ```                            
 - decrypting the cipher-text with wrong key, results in cipher failure or an garbage text
     
     ```
                  Key2                  
-    CipherText1 ------>  [Decrypt] -----> Error/Garbage
+    ciphertext1 ------>  [Decrypt] -----> Error/Garbage
 
     ```
 #### Randomness
-- encrypting the same plain-text using the same cipher and the same key results in the same cipher-text. 
+- encrypting the same plaintext using the same cipher and the same key results in the same cipher-text. 
 - this is the problem that makes it easier for an atacker to compromise communications
 
     ```
                  Key1                  
-    PlainText1  ------>  [Encrypt] -----> CipherText1
+    plaintext1  ------>  [Encrypt] -----> ciphertext1
                  Key1                                   > not unique | insecure
-    PlainText1  ------>  [Encrypt] -----> CipherText1
+    plaintext1  ------>  [Encrypt] -----> ciphertext1
 
     ```
 - to make every cipher-text to be unique, we add some randomness to the text before encryption
-- one of the approaches is prepending unencrypted <i>initialization vector</i> to the plain-text
+- one of the approaches is prepending unencrypted *initialization vector* to the plaintext
 
     ```
                         Key1                  
-    IV1 + PlainText1  ------->  [Encrypt] -----> CipherText1
+    IV1 + plaintext1  ------->  [Encrypt] -----> ciphertext1
                         Key1                                   > unique | secure
-    IV2 + PlainText1  ------->  [Encrypt] -----> CipherText2
+    IV2 + plaintext1  ------->  [Encrypt] -----> ciphertext2
 
     ```
-- unencypted initialization vector can be used to decrypt the message to get the original plain-text
+- unencypted initialization vector can be used to decrypt the message to get the original plaintext
 
     ```
                    Key1                  
-    CipherText1  ------->  [Decrypt] -----> IV1 + PlainText
+    ciphertext1  ------->  [Decrypt] -----> IV1 + plaintext
                    Key1                                     
-    CipherText2  ------->  [Decrypt] -----> IV2 + PlainText
+    ciphertext2  ------->  [Decrypt] -----> IV2 + plaintext
 
     ```
 
@@ -273,7 +272,7 @@ If Alice wants to keep contents of her message private (confidentiality), she ha
                                                            one-time
 1.  [pseudo-random number generator]  -----------------> [session key]
 
-                           [Bob's public key]
+                        [Bob's public key]
 2.  [session key] -----------encrypt---------> [encrypted session key]
 
 
@@ -283,34 +282,34 @@ If Alice wants to keep contents of her message private (confidentiality), she ha
 4.  [message hash] -------------encrypt-------------> [encrypted hash]
 
 
-5.  [original message]  +  [encrypted hash] --------> [Message + Hash]
+5.  [original message]  +  [encrypted hash] ----------> [Message+Hash]
 
                           [session key]
-6.  [Message + Hash] --------encrypt------> [encrypted Message + Hash]
+6.  [Message + Hash] ---------encrypt-------> [encrypted Message+Hash]
 
 
-7.  [encrypted session key] + [encrypted Message + Hash] ---> [encrypted K + M + H]
+7.  [encrypted session key] + [encrypted Message+Hash] ---> [encrypted K+M+H]
 
-                                   [Base64]
-8.  [encrypted K + M + H] ---------encoding---------> [encoded encrypted K + M + H]
+                                 [Base64]
+8.  [encrypted K+M+H] -----------encoding---------> [encoded encrypted K+M+H]
 ```
 
 When Bob receives his digital signature sofware processes the message as follows:
 ```
-                                            [Base64]
-1.  [encoded encrypted K + M + H]  ----------decode-------> [encrypted K + M + H] 
+                                        [Base64]
+1.  [encoded encrypted K+M+H]  ----------decode-------> [encrypted K+M+H] 
 
 
-2.  [encrypted K + M + H] ---split---> [encrypted session key] + [encrypted Message + Hash] 
+2.  [encrypted K+M+H]--split-> [encrypted session key] + [encrypted Message+Hash] 
 
                                         [Bob's private key]
 3.  [encrypted session key]  -----------------decrypt-------------> [session key]
 
-                                      [session key]
-4.  [encrypted Message + Hash] ----------decrypt---------------> [Message + Hash] 
+                                         [session key]
+4.  [encrypted Message+Hash] --------------decrypt---------------> [Message+Hash] 
 
 
-5.  [Message + Hash] -------split-------> [original message]  +  [encrypted hash]
+5.  [Message+Hash] ---------split-------> [original message]  +  [encrypted hash]
 
                                   [Alice's public key]
 6.  [encrypted hash] -------------------decrypt----------------> [decrypted hash] 
@@ -419,7 +418,7 @@ To validate the certificate:
 2. extract the signature from the intermediate certificate and validate it using the registrar's root certificate public key.
 3. validate that the root certificate is in the OS's key chain and that is marked as trusted.
 
-### Certificate Authority
+### Public Key Infrastructure
 Public Key Infrastructure (PKI) supports issuance, maintenance, and revocation of digital certificates. PKI has many components, including people, processes, and technology.
 
 Components of PKI include the following:
@@ -454,9 +453,29 @@ OCSP recognizes 3 possible values: `Good`, `Revoked`, `Unknown`. Any certificate
 ### PKI Security Flaws
 - User failure, such as ignoring browser warning and accepting bad certificates
 - Software and configuration bugs, such as failure of browsers to property check the chain of trust or the status of certificates
-- Protocol atacks are common, such as Man-in-the-middle atacks on TLS sessions.
+- Protocol atacks are common, such as man-in-the-middle atacks on TLS sessions.
 - Compromise of root certificates. CA have been hacked to issues fraudulent certificates. 
 
 Proposed solution is a Public Certificate Notary that allows browsers to query them with the certificate. However, PKI and cryptography must be threat-model and treated with skepticism.
 
+## Cryptographics Services
 
+### Protected Communications
+Primary use of cryptography is to protect communcations. There are 3 types of protected channels:
+- Authentic
+- Confidential
+- Secure
+
+|  Protected channel   | Disclosure Resistance | Tamper Resistance | Example                       |
+|----------------------|-----------------------|-------------------|-------------------------------|
+| Authentic channel    |                       |        yes        | message signed, not encrypted |
+| Confidential channel |        yes            |                   | message encrypted, not signed |
+| Secure channel       |        yes            |        yes        | message encrypted and signed  |
+
+NOTES: Tampering is an atack against integrity, authenticity, or availability.
+- Signing a message does not make the message fully tamper-resistant.
+- Signing helps ensure `integrity`.
+- Signing cannot fully ensure `authenticity`. It cannot protect against a replay atacks.
+- Signing cann ensure `availability`. It cannot ensure delivery or protect against denial of service atacks.
+
+#### Authentic channels
