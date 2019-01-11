@@ -479,3 +479,86 @@ NOTES: Tampering is an atack against integrity, authenticity, or availability.
 - Signing cannot ensure `availability`. It cannot ensure delivery or protect against denial of service atacks.
 
 #### Authentic channels
+Authentic channels are tampering resistant and assure following:
+- Integrity of the message. 
+> Proof that message has not been modified. Digital signature or MAC provides this proof.
+- Authenticity of the sender: anti-spoofing.
+> Proof that the sender is legitimate, and non-repudiation of the sender's identity.
+- Authenticity of the message: anti-forgery.
+> Proof that message is legitimate, i.e., that it is not a forgery or a replay.
+- Availability of the message: 
+> Proof that message was delivered. Cryptography cannot ensure availability and cannot prove delivery or receipt of the message, or prevent denial of service. Protocol by which message is delivered must have mechanisms to ensure availability.
+
+Examples of authentic channels:
+- digitally signed email sent with a delivery receipt request.
+- digitally signed PDF document with a visible version # and timestamp, written on CD and delivered by a service that requires a signature upon receipt.
+
+#### Confidential channels
+Confidential channels are disclosure resistant.
+Example: HTTPS
+- no availability assurance
+- weak integrity assurance
+
+#### Secure channels
+Secure channels protect against both, disclosure and tampering.
+Example: SSH, depending upon how properly they are configured
+- authenticates both ends of the channel
+- integrity depends on protocols provided on both ends, client and server, and actual protocol used on connection setup. 
+- limited availability assurance
+- confidentiality depends on the how channel was configured. Improper configuration may lead to un-encrypted and weak integrity assurance.
+
+
+### Secure Tunnels
+Secure tunnels provide a secured point-to-point connection between two systems or networks.
+Example of secure tunnels include: 
+
+#### Virtual Private Network (VPN) Tunnel
+- a secured connection in which the remote client network appears to be part of the host local network
+- Commonly deployed protocols:
+  - IPSec
+  - L2TP
+  - PPTP - although deployed widely, should not be used, because it is flawed
+
+#### Transport Layer Security (TLS) Tunnel
+- secure replacement for Secure Sockets Layer (SSL)
+- marketed as SSL VPN, but all versions of SSL are badly broken and SSL should not be used
+- implemented with
+  - hardware appliances
+  - software:  OpenVPN, stunnel
+
+#### Secure Shell (SSH) Tunnel
+- secure tunnel usually between client and server, often used when a server does not support protocol-level security
+- example: a secure IMAP connection for a mail server that does not support IMAPS
+
+### Wireless Networks
+Cryptographics services are key to securing wireless networks. They typically *authenticate users* attempting to access the network and *encrypt the traffic* on that network.
+
+When using any public wireless network, you should immediately enable the VPN. Otherwise, everything you do on the public network can be viewed by everyone on network. There is no expectation of privacy on any public or unencrypted network.
+
+Public places are common targets for rogue WiFi access points. Cryptography cannot prevent accidentally joining a rogue network, but VPN protects against accidental information disclosure. Cryptographic services provide no defenses against rogue WiFi networks.
+
+### Secure Application Protocols
+Many internet protocols were developed without considering security, and now communication over these protocols needs to be secure. TLS has been bolted onto original protocls to create secured communication, without having to develop new secure protocols. TLS provides simple, cost-effective  solution to secure an existing network protocols without the expense of developing new secure protocol from the ground up. Examples:
+- For HTTP:  HTTPS
+- For LDAP:  LDAPS
+- For email related protocols: IMAPS, POPS, SMTPS
+- For VoIP networking:  SIPS, SRTP, SRTCP
+- For IRC, Telnet, FTP:  IRCS, TELNETS, FTPS
+
+### Whole-Disk Encryption
+Cryptography is increasingly used to encrypt storage media. Most whole-disk encryption schemes encrypt every disk sector using symmetric encryption. The key is usually protected by encrypting it with the user's credentials as a passphrase. User must enterstheir credentials to unlock the drive.
+
+When laptop lost or stolen (if whole disk encryption applied properly) the contents are rendered unreadable. This is only effective if the laptop was powered off when not in use. However, if lost or stolen laptop was in sleep or hibernation mode, the disk drive can be unlocked, or the encryption key can be recovered from memory to unlock the disk. Similarly, if user stores password or two-factor authentication device (RSA SecureID token) in the same bag with their laptop, the disk can be unlocked using these credentials. 
+
+Hardware-based disk encryption:
+- the disk drive is encrypted by its hardware
+- the entire drive, including all boot info, can be encrypted
+
+Software-based disk encryption:
+- does not encrypt the partition table, boot sectors
+- some systems leave an entire boot partition unencrypted
+
+### File Encryption
+### Database Encryption
+### Backups
+### Tamper Detection
