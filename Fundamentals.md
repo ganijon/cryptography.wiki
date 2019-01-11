@@ -559,6 +559,46 @@ Software-based disk encryption:
 - some systems leave an entire boot partition unencrypted
 
 ### File Encryption
+- is a feature of file editing applications
+- protects individual files
+- allows file signing
+- allows encryption of encrypted disk partition
+- supports virtual partitions
+
 ### Database Encryption
+Common approaches to securing databases, and some their petential security issues include:
+- **Hardware-level disk encryption**. For databases on raw partitions
+
+- **Whole-disk or file-level encryption**. For databases on formatted file systems partitions
+  - can leave backups and exported data unsecured
+  - only the media is secured, not the data in the database
+
+- **DBMS-based encryption**. For example, encryption of sensitive columns in the database.
+  - often leaves data exposed to malicious database queries
+
+- **Server-side application-based encryption**. Data is encrypted by the application querying the database. The database has no knowledge that data is encrypted.
+  - may expose data in memory or over the networks
+  - can limit the ability to perform ad-hoc queries on encrypted data
+
+- **Client-side application-based encryption**. Data is encrypted by the client application. Neither server nor database knows that data is encrypted The database has no knowledge that data is encrypted.
+  - may create key-management issues
+
 ### Backups
+Backups can pose significant security risk and often contain unencrypted sensitive data, unless data is encrypted at the file level. One of the main security issues is key management, and the solution depends on the backup system or software.
+- **Backups of encrypted disks:**
+  - produce unencrypted archives
+  - unencrypted files are backed up, not encrypted raw disk sectors
+- **Backups of database transaction records and database archives** are unencrypted, unless the records in the database itself are encrypted/
+
+- **Offsite backups:**
+  - often out of owner's physical control; 
+  - vulnerable to unauthorized access
+  - theft of backups is a common risk
+
+
 ### Tamper Detection
+Tamper detection applications detect changes to static information on a system, such as operating system files. 
+
+These applications scan static information, and compute cryptographic hash for each file. Some applications provide directory-level checks as well. 
+
+They help determine if static information has been modified on a system, which can provide an early alert to intrusions.
