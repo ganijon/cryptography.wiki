@@ -95,7 +95,11 @@
 
 ## Algorithms
 
-### 1. Hash function
+### 1. Encoder
+- transforms data from formatA to formatB (e.g. binary->text)
+- doesn't provide security
+
+### 2. Hash function
 - maps data of arbitrary size to a bit-string of fixed size (hash)
 - i.e. converts input of any size to shorter fixed-length result
 - deterministic: same input yields the same output
@@ -106,15 +110,11 @@
 - produces output from which producing source is not feasible.
 - collision-free: no two input hashes map to the same output hash.  
 
-### 2. Cipher
+### 3. Cipher
 - used for Encryption and Decryption
 - Keys must be secure
 - Symmetric cipher:  uses 1 key for Encryption/Decryption
 - Asymmetric cipher: uses 2 related keys Encryption/Decryption
-
-### 3. Encoder
-- transforms data from formatA to formatB (e.g. binary->text)
-- doesn't provide security
 
 ### Usage:
 - Pseudo-Random Number Generators
